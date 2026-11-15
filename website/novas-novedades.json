@@ -1,6 +1,30 @@
 {
   "versions": [
     {
+      "version": "0.2.3",
+      "date": "2026-11-14",
+      "title": "Zelda en gráficas AMD y portátiles: sin congelaciones y más FPS",
+      "items": [
+        "Gráficas AMD integradas (ROG Ally y otras portátiles): Zelda ya no se queda congelado al cargar el bosque Kokiri. Las texturas ASTC que estas gráficas no entienden se convierten en el procesador, sin bloquear la tarjeta.",
+        "Arreglada otra congelación al cargar zonas: el hilo de la GPU, al guardar una textura, podía quedarse esperando al juego mientras el juego lo esperaba a él.",
+        "Arreglada una espera sin fin cuando la tarjeta se quedaba sin trabajo: los resultados pendientes ahora siempre se entregan.",
+        "Precisión Normal: los personajes ya no salen con la cara negra.",
+        "Más FPS: se quitó un envío duplicado a la tarjeta en cada lectura de resultados. En Zelda, en una ROG Ally, de 25 a unos 27 FPS de media.",
+        "«Lecturas rápidas de la GPU» viene ahora en No por defecto: con gráficas AMD podía congelar el juego. Sigue disponible como opción experimental.",
+        "La opción «30 estables» explica que el juego va más lento si el equipo no llega a 30 FPS; para mantener la velocidad, usa «60 dinámico»."
+      ],
+      "title_en": "Zelda on AMD graphics and handhelds: no freezes and more FPS",
+      "items_en": [
+        "AMD integrated graphics (ROG Ally and other handhelds): Zelda no longer freezes while loading Kokiri Forest. ASTC textures these GPUs don't support are converted on the processor, without stalling the graphics card.",
+        "Fixed another freeze when loading areas: while saving a texture, the GPU thread could wait for the game while the game waited for it.",
+        "Fixed an endless wait when the graphics card ran out of work: pending results are now always delivered.",
+        "Normal accuracy: characters no longer show black faces.",
+        "More FPS: a duplicate submission to the graphics card on every result read was removed. In Zelda on a ROG Ally, from 25 to about 27 FPS on average.",
+        "«Fast GPU reads» is now No by default: on AMD graphics it could freeze the game. It is still available as an experimental option.",
+        "The «Steady 30» option now explains that the game runs slower if your PC can't reach 30 FPS; to keep the speed, use «Dynamic 60»."
+      ]
+    },
+    {
       "version": "0.2.2",
       "date": "2026-11-11",
       "title": "Zelda: arreglos que nos reportasteis",

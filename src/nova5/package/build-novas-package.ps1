@@ -28,7 +28,8 @@ Copy-Item (Join-Path $publish 'Nova5.exe') (Join-Path $stage 'NovaS.exe')
 $novas = Join-Path $stage 'novas'
 New-Item -ItemType Directory -Force $novas | Out-Null
 Copy-Item $engine $novas
-$redist = Get-ChildItem 'C:\Program Files\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT' -Directory |
+$redist = Get-ChildItem 'C:\Program Files\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT',
+    'C:\Program Files (x86)\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT' -Directory -ErrorAction SilentlyContinue |
     Sort-Object FullName -Descending | Select-Object -First 1
 if (-not $redist) { throw 'Visual C++ redistributable files not found' }
 Copy-Item (Join-Path $redist.FullName '*.dll') $novas

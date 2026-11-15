@@ -536,11 +536,13 @@ public static partial class SwitchGames
 		new(L.T("Precisión de la GPU"), L.T("Normal: reparte el trabajo de la GPU en dos hilos (en Zelda, hasta 9 FPS más que Alta). ") +
 		    L.T("Alta: un solo hilo, por si algún juego se ve mal con Normal."), "Renderer", "gpu_accuracy",
 		    new[] { ("0", L.T("Normal (rápida)")), ("1", L.T("Alta")) }),
+		// Off by default: with it, Zelda froze for good entering Kokiri on a ROG Ally (Radeon 890M) with hardware-accelerated
+		// GPU scheduling on: the AMD driver lost the submit's completion signal (novas-motor debate of 13/11/2026).
 		new(L.T("Lecturas rápidas de la GPU"), L.T("Copia antes de tiempo los datos que el juego lee de la tarjeta, así no la espera (en Zelda, de 44 a 52 FPS ") +
-		    L.T("en el pueblo Kokiri). Si ves parpadeos, pon No."), EnvSection, "EDEN_NX2_PREFLUSH",
-		    new[] { ("1", L.T("Sí (más FPS)")), ("0", "No") }),
+		    L.T("en el pueblo Kokiri, con NVIDIA). Experimental: puede congelar el juego, sobre todo con gráficas AMD, o causar parpadeos."), EnvSection, "EDEN_NX2_PREFLUSH",
+		    new[] { ("0", "No"), ("1", L.T("Sí (más FPS, experimental)")) }),
 		new("Zelda: Ocarina of Time — FPS", L.T("60 dinámico: hasta 60 FPS y el juego ajusta su tiempo, así nunca va más lento aunque bajen los FPS. ") +
-		    L.T("30 estables: siempre 30 FPS a velocidad normal. 60 fijo: el original (va más lento si baja de 60)."), "Renderer", "oot_frame_mode",
+		    L.T("30 estables: 30 FPS fijos (va más lento si tu equipo no llega a 30). 60 fijo: el original (va más lento si baja de 60)."), "Renderer", "oot_frame_mode",
 		    new[] { ("2", L.T("60 dinámico")), ("1", L.T("30 estables")), ("0", L.T("60 fijo")) }),
 		new(L.T("Zelda: antialiasing del juego"), L.T("Sin nitidez: se salta la red de antialiasing y nitidez del juego (unos 3-4 FPS más; la imagen ") +
 		    L.T("queda un poco más suave). Original: como en la consola."), "Renderer", "oot_anti_aliasing",
